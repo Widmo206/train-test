@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3 uid="uid://dbrk01dwg83kx"]
+
+[ext_resource type="Script" uid="uid://7xmtbuetti8m" path="res://bogey.gd" id="1_j16po"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_j16po"]
+size = Vector3(3, 2, 5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_js48d"]
+albedo_color = Color(0.52, 0.52, 0.52, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tlwt5"]
+material = SubResource("StandardMaterial3D_js48d")
+size = Vector3(3, 2, 5)
+
+[node name="Bogey" type="PathFollow3D"]
+transform = Transform3D(0.99996674, 0, 0, 0, 1, 0, 0, 0, 0.99996674, 0, 0, 0)
+cubic_interp = false
+script = ExtResource("1_j16po")
+
+[node name="AnimatableBody3D" type="AnimatableBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AnimatableBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_j16po")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="AnimatableBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("BoxMesh_tlwt5")

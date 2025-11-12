@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://7mpimjt7mryp"]
+
+[ext_resource type="Script" uid="uid://bmsh4o5axf3id" path="res://wagon.gd" id="1_7nqeb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7nqeb"]
+size = Vector3(5, 2, 15)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xo3qa"]
+size = Vector3(5, 2, 15)
+
+[node name="Wagon" type="PathFollow3D"]
+transform = Transform3D(0.99996674, 0, 0, 0, 1, 0, 0, 0, 0.99996674, 0, 0, 0)
+progress = 111.99481
+cubic_interp = false
+script = ExtResource("1_7nqeb")
+
+[node name="AnimatableBody3D" type="AnimatableBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AnimatableBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+shape = SubResource("BoxShape3D_7nqeb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="AnimatableBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+mesh = SubResource("BoxMesh_xo3qa")

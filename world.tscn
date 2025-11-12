@@ -1,0 +1,47 @@
+[gd_scene load_steps=6 format=3 uid="uid://dpkla2viyvicc"]
+
+[ext_resource type="PackedScene" uid="uid://7mpimjt7mryp" path="res://wagon.tscn" id="1_f3sb7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gv5m4"]
+size = Vector3(100, 1, 100)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f3sb7"]
+albedo_color = Color(0.25620002, 0.29158008, 0.61, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fj7yv"]
+material = SubResource("StandardMaterial3D_f3sb7")
+size = Vector3(100, 1, 100)
+
+[sub_resource type="Curve3D" id="Curve3D_gv5m4"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 30, 0, -60, 0, 0, 0, 0, 0, 30, 30, 0, 0, 0, 0, 0, -30, 0, 0, 0, 0, 30, 0, 0, 0, 0, 0, -10, -30, 0, 0, -5, 0, 5, 15, 0, -15, -21.213, 0, -21.213, 0, 0, 10, 0, 0, 0, 0, 0, -60),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0)
+}
+point_count = 6
+
+[node name="World" type="Node3D"]
+
+[node name="Ground" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("BoxShape3D_gv5m4")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("BoxMesh_fj7yv")
+
+[node name="CameraPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.76604444, 0.6427876, 0, -0.6427876, 0.76604444, 0, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 75)
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.8529238, 0.42497936, -0.30317244, 0.32119152, 0.030605536, 0.94651955, 0.41153008, -0.90468544, -0.11039557, 0, 0, 0)
+
+[node name="Rail" type="Path3D" parent="."]
+curve = SubResource("Curve3D_gv5m4")
+debug_custom_color = Color(0.84705883, 0.41960785, 0, 1)
+
+[node name="Wagon" parent="Rail" instance=ExtResource("1_f3sb7")]
+transform = Transform3D(0.107817754, 0, 0.9941372, 0, 1, 0, -0.9941372, 0, 0.107817754, -4.395207, 0, 29.76998)
